@@ -26,15 +26,15 @@
         };
 
         /* SCROLL mode: Convert trackball movement to scroll wheel.
-         * Smooth scrolling (see charybdis_right.conf) makes each wheel unit a
-         * fraction of a notch, so more units are needed for usable speed.
-         * Scale factor = mul/div. Currently 1/5 = 0.20 (tuned down from 1/3
-         * for a slower, more trackable scroll when reading). This is a linear
-         * (velocity-independent) scale; higher divisor = gentler/slower.
-         * Ladder if still too fast: 1/6 = 0.167, then 1/8 = 0.125. */
+         * macOS ignores HID Resolution Multipliers and assumes 9 CPI for
+         * wheel axes (see upstream ZMK PR #3483), feeding raw counts into an
+         * aggressive acceleration curve. At 800 CPI, 1/5 (160 counts/in) was
+         * still way too fast; 1/12 (~67 counts/in, 2.4x slower) with
+         * track-remainders keeps fine steps without runaway scrolling.
+         * Tuning ladder: 1/10 (faster) <-> 1/12 <-> 1/16 (slower). */
         scroll_mode {
             layers = <SCROLL>;
-            input-processors = <&zip_xy_scaler 1 5>,
+            input-processors = <&zip_xy_scaler 1 12>,
                                <&zip_xy_to_scroll_mapper>;
         };
     };
