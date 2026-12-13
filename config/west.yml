@@ -12,7 +12,7 @@ manifest:
       import: app/west.yml
     - name: zmk-pmw3610-driver
       remote: tsironis
-      revision: b8ecaea2db59ec68b6af8646b43f6b4f476e883f  # 2026-04-14, pixart,pmw3610-alt rename
+      revision: e8e5da5be7a7adc5574c7c433562b5911ee26de1  # 2026-12-13, CS/IRQ suspend disconnect, anti-warp abs(), per-instance state
 
   self:
     path: config
