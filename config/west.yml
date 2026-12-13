@@ -8,11 +8,11 @@ manifest:
   projects:
     - name: zmk
       remote: zmkfirmware
-      revision: 4dd95d7840eb3d5a3f59bb29fbf1ab054715ef85  # 2026-10-09, includes PR #3110 split input deadlock fix
+      revision: 3acf67a990f34f033343aae1a93ef3c3984d997a  # 2026-11-13, includes PR #3110 (split input deadlock) & PR #3514 (combo timeout)
       import: app/west.yml
     - name: zmk-pmw3610-driver
       remote: tsironis
-      revision: main
+      revision: b8ecaea2db59ec68b6af8646b43f6b4f476e883f  # 2026-04-14, pixart,pmw3610-alt rename
 
   self:
     path: config

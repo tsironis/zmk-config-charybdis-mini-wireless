@@ -10,6 +10,6 @@ jobs:
         run: echo "short=${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
   build:
     needs: meta
-    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@4dd95d7840eb3d5a3f59bb29fbf1ab054715ef85
+    uses: zmkfirmware/zmk/.github/workflows/build-user-config.yml@3acf67a990f34f033343aae1a93ef3c3984d997a
     with:
       archive_name: firmware-${{ needs.meta.outputs.sha }}

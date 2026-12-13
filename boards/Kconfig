@@ -1,3 +1,0 @@
-# Kconfig for Charybdis shields
-
-osource "$(KCONFIG_DIR)/shields/charybdis/Kconfig.defconfig"
