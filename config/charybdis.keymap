@@ -128,6 +128,33 @@
             hold-trigger-on-release;
         };
 
+        /* Shift-only variants. Shift is the mod you press right after a
+         * letter ("word?", "the Rest"), so the 150ms prior-idle above turned
+         * those chords into plain taps ("t/" instead of "?"). These keep the
+         * opposite-hand trigger and the balanced flavor, which still protect
+         * against fast rolls such as "th", but drop the prior-idle check. */
+        hml_shift: home_row_mod_left_shift {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            quick-tap-ms = <HRM_QUICK_TAP>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_R THUMBS>;
+            hold-trigger-on-release;
+        };
+
+        hmr_shift: home_row_mod_right_shift {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "balanced";
+            tapping-term-ms = <HRM_TAPPING_TERM>;
+            quick-tap-ms = <HRM_QUICK_TAP>;
+            bindings = <&kp>, <&kp>;
+            hold-trigger-key-positions = <KEYS_L THUMBS>;
+            hold-trigger-on-release;
+        };
+
         u_lt: u_lt {
             compatible = "zmk,behavior-hold-tap";
             #binding-cells = <2>;
@@ -145,7 +172,7 @@
         BASE {
             bindings = <
 &mo SCROLL  &kp Q            &kp W            &kp F            &kp P              &kp B            &kp J              &kp L               &kp U         &kp Y             &kp SEMI          &trans
-&mo SNIPE   &hml LEFT_GUI A  &hml LEFT_ALT R  &hml LCTRL S     &hml LEFT_SHIFT T  &kp G            &kp M              &hmr RIGHT_SHIFT N  &hmr RCTRL E  &hmr RIGHT_ALT I  &hmr RIGHT_GUI O  &trans
+&mo SNIPE   &hml LEFT_GUI A  &hml LEFT_ALT R  &hml LCTRL S     &hml_shift LEFT_SHIFT T  &kp G            &kp M              &hmr_shift RIGHT_SHIFT N  &hmr RCTRL E  &hmr RIGHT_ALT I  &hmr RIGHT_GUI O  &trans
 &trans      &kp Z            &kp X            &kp C            &kp D              &kp V            &kp K              &kp H               &kp COMMA     &kp DOT           &kp SLASH         &trans
                                               &u_lt MEDIA ESC  &u_lt NAV SPACE    &u_lt FUN TAB    &u_lt SYMBOLS RET  &u_lt NUMBER BSPC
             >;
